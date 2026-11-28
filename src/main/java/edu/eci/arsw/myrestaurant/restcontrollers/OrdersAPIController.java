@@ -17,15 +17,12 @@
 package edu.eci.arsw.myrestaurant.restcontrollers;
 
 import edu.eci.arsw.myrestaurant.model.Order;
-import edu.eci.arsw.myrestaurant.model.ProductType;
-import edu.eci.arsw.myrestaurant.model.RestaurantProduct;
-import edu.eci.arsw.myrestaurant.services.RestaurantOrderServicesStub;
-import java.util.Hashtable;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
+import edu.eci.arsw.myrestaurant.services.RestaurantOrderServices;
+import java.util.ArrayList;
+import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
@@ -34,7 +31,20 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * @author hcadavid
  */
+@RestController
+@RequestMapping(value = "/orders")
 public class OrdersAPIController {
 
-    
+    @Autowired
+    RestaurantOrderServices orderServices;
+
+    @RequestMapping(method = RequestMethod.GET)
+    public ResponseEntity<?> getOrders() {
+        List<Order> orders = new ArrayList<>();
+        for (Integer table : orderServices.getTablesWithOrders()) {
+            orders.add(orderServices.getTableOrder(table));
+        }
+        return new ResponseEntity<>(orders, HttpStatus.ACCEPTED);
+    }
+
 }
