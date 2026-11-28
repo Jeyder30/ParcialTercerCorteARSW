@@ -9,6 +9,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -17,12 +18,19 @@ public class RestaurantOrderServicesStub implements RestaurantOrderServices {
     
     BillCalculator calc = null;
 
+    BillCalculator taxesCalc = null;
+
     public RestaurantOrderServicesStub() {
     }
 
     @Autowired
-    public void setBillCalculator(BillCalculator calc) {
+    public void setBillCalculator(@Qualifier("basicBillCalculator") BillCalculator calc) {
         this.calc = calc;
+    }
+
+    @Autowired
+    public void setTaxesBillCalculator(@Qualifier("billWithTaxesCalculator") BillCalculator taxesCalc) {
+        this.taxesCalc = taxesCalc;
     }
 
     @Override
@@ -80,6 +88,15 @@ public class RestaurantOrderServicesStub implements RestaurantOrderServices {
             throw new OrderServicesException("Mesa inexistente o ya liberada:" + tableNumber);
         } else {
             return calc.calculateBill(tableOrders.get(tableNumber), productsMap);
+        }
+    }
+
+    @Override
+    public int calculateTableBillWithTaxes(int tableNumber) throws OrderServicesException {
+        if (!tableOrders.containsKey(tableNumber)) {
+            throw new OrderServicesException("Mesa inexistente o ya liberada:" + tableNumber);
+        } else {
+            return taxesCalc.calculateBill(tableOrders.get(tableNumber), productsMap);
         }
     }
 

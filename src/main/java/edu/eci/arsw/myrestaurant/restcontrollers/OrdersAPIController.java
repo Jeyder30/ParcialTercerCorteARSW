@@ -53,6 +53,7 @@ public class OrdersAPIController {
                 orderInfo.put("tableNumber", order.getTableNumber());
                 orderInfo.put("products", order.getOrderAmountsMap());
                 orderInfo.put("total", orderServices.calculateTableBill(table));
+                orderInfo.put("totalWithTaxes", orderServices.calculateTableBillWithTaxes(table));
                 orders.add(orderInfo);
             }
             return new ResponseEntity<>(orders, HttpStatus.OK);

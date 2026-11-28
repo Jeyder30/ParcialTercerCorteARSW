@@ -19,6 +19,8 @@ public interface RestaurantOrderServices {
 
     int calculateTableBill(int tableNumber) throws OrderServicesException;
 
+    int calculateTableBillWithTaxes(int tableNumber) throws OrderServicesException;
+
     Set<String> getAvailableProductNames();
 
     RestaurantProduct getProductByName(String product) throws OrderServicesException;
